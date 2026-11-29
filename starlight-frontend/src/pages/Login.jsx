@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import './Auth.css';
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 function Login() {
   const navigate = useNavigate();
 
@@ -15,7 +16,7 @@ function Login() {
     setLoading(true);
 
     try {
-      const response = await fetch('http://localhost:8080/users/login', {
+     const response = await fetch(`${API_URL}/users/login`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'

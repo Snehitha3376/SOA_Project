@@ -1,8 +1,7 @@
-
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Account.css';
-
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 function Account() {
   const navigate = useNavigate();
 
@@ -24,13 +23,13 @@ function Account() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/bookings/user/${userId}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
+  `${API_URL}/bookings/user/${userId}`,
+  {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  }
+);
 
       if (!response.ok) {
         throw new Error('Unable to load booking history.');
@@ -58,14 +57,13 @@ function Account() {
 
       try {
         const response = await fetch(
-          'http://localhost:8080/users/me',
-          {
-            headers: {
-              Authorization: `Bearer ${token}`
-            }
-          }
-        );
-
+  `${API_URL}/users/me`,
+  {
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  }
+);
         if (response.status === 401) {
           localStorage.removeItem('token');
           navigate('/login');
@@ -114,14 +112,14 @@ function Account() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/bookings/${bookingId}/cancel`,
-        {
-          method: 'PUT',
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        }
-      );
+  `${API_URL}/bookings/${bookingId}/cancel`,
+  {
+    method: 'PUT',
+    headers: {
+      Authorization: `Bearer ${token}`
+    }
+  }
+);
 
       if (response.status === 401) {
         localStorage.removeItem('token');

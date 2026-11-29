@@ -1,7 +1,6 @@
-
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-
+const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
 import {
   Menu,
   X,
@@ -217,7 +216,7 @@ function Home() {
 
       // Create reservation
       const response = await fetch(
-        'http://localhost:8080/bookings',
+        '${API_URL}/bookings',
         {
           method: 'POST',
           headers: {
